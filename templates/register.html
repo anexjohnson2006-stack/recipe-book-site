@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create an Account</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #c0d3c7 0%, #a8c4b2 50%, #90b59d 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Shady light green overlay effect */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 40%, #08c50ee6 0%, transparent 60%),
+                        radial-gradient(circle at 70% 60%, #08c50e80 0%, transparent 50%),
+                        radial-gradient(circle at 50% 50%, #08c50e40 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+            animation: shadyGlow 8s ease-in-out infinite alternate;
+        }
+
+        /* Additional shady light green spots */
+        body::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 30%, #08c50e33 0%, transparent 25%),
+                radial-gradient(circle at 80% 70%, #08c50e4d 0%, transparent 30%),
+                radial-gradient(circle at 40% 80%, #08c50e26 0%, transparent 35%);
+            pointer-events: none;
+            z-index: 1;
+            animation: rotateShade 20s linear infinite;
+        }
+
+        @keyframes shadyGlow {
+            0% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 0.7;
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes rotateShade {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .signup-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(8, 197, 14, 0.1),
+                0 0 30px rgba(8, 197, 14, 0.3),
+                inset 0 0 20px rgba(8, 197, 14, 0.05);
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            z-index: 10;
+            animation: slideUp 0.5s ease-out;
+            border: 1px solid rgba(8, 197, 14, 0.2);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #2c3e2e;
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(8, 197, 14, 0.15);
+            position: relative;
+        }
+
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #08c50e, #08c50ee6, #08c50e, transparent);
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            color: #3a5a3e;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #08c50e;
+            font-size: 16px;
+            opacity: 0.7;
+            z-index: 2;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            border: 2px solid #e0e8e1;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+            color: #2c3e2e;
+            font-weight: 500;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #08c50e;
+            box-shadow: 
+                0 0 0 4px rgba(8, 197, 14, 0.1),
+                0 4px 12px rgba(8, 197, 14, 0.15);
+            background: #ffffff;
+        }
+
+        input::placeholder {
+            color: #a0b8a4;
+            font-weight: 400;
+            font-size: 14px;
+        }
+
+        input:hover {
+            border-color: #08c50e80;
+            box-shadow: 0 2px 8px rgba(8, 197, 14, 0.1);
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #08c50e 0%, #06a00b 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 
+                0 4px 15px rgba(8, 197, 14, 0.3),
+                0 0 0 1px rgba(8, 197, 14, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .signup-btn::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .signup-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 6px 20px rgba(8, 197, 14, 0.4),
+                0 0 0 2px rgba(8, 197, 14, 0.3);
+            background: linear-gradient(135deg, #0ad610 0%, #08c50e 100%);
+        }
+
+        .signup-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(8, 197, 14, 0.3);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #5a7a5e;
+            font-size: 15px;
+        }
+
+        .login-link a {
+            color: #08c50e;
+            text-decoration: none;
+            font-weight: 700;
+            margin-left: 5px;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 2px;
+        }
+
+        .login-link a:hover {
+            border-bottom-color: #08c50e;
+            color: #06a00b;
+            text-shadow: 0 0 8px rgba(8, 197, 14, 0.3);
+        }
+
+        /* Decorative elements */
+        .signup-container::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #08c50e33, transparent, #08c50e33);
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        /* Responsive design */
+        @media (max-width: 480px) {
+            .signup-container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            input {
+                padding: 12px 12px 12px 40px;
+                font-size: 14px;
+            }
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="signup-container">
+        <h1>Create an Account</h1>
+        
+        <form>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Name</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+            </div>
+
+            <button type="submit" class="signup-btn">Sign Up</button>
+        </form>
+
+        <div class="login-link">
+            Already have an account? <a href="{% url 'user-login' %}">Login here</a>
+        </div>
+    </div>
+</body>
+</html>
